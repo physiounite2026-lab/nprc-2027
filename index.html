@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Blocks data from being sent anywhere. Only Google's official sign-in endpoints are allowed. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>DEMO | National Physiotherapy &amp; Rehabilitation Conference 2027</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar"><strong>DEMONSTRATION WEBSITE.</strong> This conference is fictional. Do not enter real personal details or passwords.</div>
+
+<header class="header">
+  <a class="brand" href="#home"><span class="logo">+</span><span>NPRC 2027<small>Fictional demo event</small></span></a>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#competitions">Competitions</a><a href="#training">Training</a>
+    <a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    <a href="#account">Account</a><a class="btn small" href="#register">Register</a>
+  </nav>
+</header>
+<div id="userBar" class="user-bar" hidden><span id="userName"></span><button id="signOut" class="link">Sign out</button></div>
+
+<main id="mainView">
+  <section id="home" class="hero">
+    <div class="wrap">
+      <p class="eyebrow">18&ndash;20 March 2027 &middot; Hybrid conference</p>
+      <h1>National Physiotherapy &amp; Rehabilitation Conference 2027</h1>
+      <p class="theme">Movement, Recovery and Evidence: Rehabilitation for Every Community</p>
+      <p>Demo Convention Centre, Pune (fictional venue) and online</p>
+      <p class="actions"><a class="btn light" href="#register">Register now</a><a class="btn ghost" href="#about">Explore programme</a></p>
+    </div>
+  </section>
+
+  <div class="stats wrap">
+    <div><b>3</b>days</div><div><b>4</b>competitions</div><div><b>3</b>online trainings</div><div><b>2</b>ways to attend</div>
+  </div>
+
+  <section id="about" class="wrap">
+    <h2>Conference introduction</h2>
+    <p>NPRC 2027 is an imagined national forum for physiotherapy students, clinicians, researchers and educators to share evidence, practise skills and discuss the future of rehabilitation care.</p>
+    <h3>Objectives</h3>
+    <ul class="checks">
+      <li>Promote evidence-based physiotherapy practice</li>
+      <li>Encourage student and early-career research</li>
+      <li>Strengthen hands-on clinical reasoning</li>
+      <li>Improve access to community rehabilitation</li>
+    </ul>
+    <h3>Key dates</h3>
+    <ul class="dates">
+      <li><b>15 Feb 2027</b> Abstract submission closes</li>
+      <li><b>5 Mar 2027</b> Registration closes</li>
+      <li><b>18&ndash;20 Mar 2027</b> Conference</li>
+    </ul>
+  </section>
+
+  <section id="competitions" class="band">
+    <div class="wrap">
+      <h2>Competition categories</h2>
+      <div class="cards">
+        <article><h3>Scientific paper</h3><p>8-minute oral presentation of original research, followed by questions.</p></article>
+        <article><h3>E-poster</h3><p>Single-slide digital poster with a 3-minute summary.</p></article>
+        <article><h3>Case study</h3><p>Anonymised or invented clinical case with your reasoning and plan.</p></article>
+        <article><h3>Rehab innovation</h3><p>Low-cost device, app or community programme idea.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="training" class="wrap">
+    <h2>Online training sessions</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Date</th><th>Time (IST)</th><th>Session</th></tr></thead>
+      <tbody>
+        <tr><td>27 Feb 2027</td><td>10:00&ndash;12:00</td><td>Clinical outcome measures in practice</td></tr>
+        <tr><td>6 Mar 2027</td><td>10:00&ndash;12:00</td><td>Sports injury rehabilitation and return to play</td></tr>
+        <tr><td>13 Mar 2027</td><td>10:00&ndash;12:00</td><td>Research writing and presentation skills</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="certificates" class="band">
+    <div class="wrap">
+      <h2>Certificate information</h2>
+      <p>In this fictional programme, participation certificates require attendance at two or more sessions. Competitors also receive a presentation certificate, and the top three in each category receive merit certificates. <strong>No real certificates, credit points or accreditation are issued.</strong></p>
+    </div>
+  </section>
+
+  <section id="register" class="wrap">
+    <h2>Conference registration</h2>
+    <p class="notice">Use made-up details, or select <em>Fill sample data</em>. Entries stay in this browser tab and are erased when you close it.</p>
+    <form id="regForm" class="panel grid">
+      <label>Full name<input name="fullName" required minlength="3" maxlength="80" autocomplete="off"></label>
+      <label>Email address<input name="email" type="email" required maxlength="100" autocomplete="off" placeholder="student@example.com"></label>
+      <label>Mobile number<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits, starting with 6, 7, 8 or 9" autocomplete="off"></label>
+      <label>College / university<input name="college" required maxlength="120" autocomplete="off"></label>
+      <label>City<input name="city" required maxlength="60" autocomplete="off"></label>
+      <label>State / UT<select name="state" id="state" required><option value="">Select</option></select></label>
+      <label>Student / professional category<select name="category" required><option value="">Select</option><option>UG student</option><option>PG student</option><option>PhD scholar</option><option>Practising physiotherapist</option><option>Academic faculty</option></select></label>
+      <label>Participation category<select name="participation" required><option value="">Select</option><option>Delegate only</option><option>Scientific paper</option><option>E-poster</option><option>Case study</option><option>Rehab innovation</option></select></label>
+      <fieldset><legend>Participation mode</legend><label><input type="radio" name="mode" value="Online" required> Online</label><label><input type="radio" name="mode" value="Offline"> Offline</label></fieldset>
+      <label>Certificate preference<select name="certificate" required><option value="">Select</option><option>E-certificate</option><option>Printed certificate</option><option>No certificate</option></select></label>
+      <label class="full check"><input type="checkbox" required> I understand this is a demonstration and no real registration takes place.</label>
+      <div class="full actions"><button class="btn" type="submit">Submit registration</button><button class="btn outline" type="button" id="sample">Fill sample data</button></div>
+    </form>
+  </section>
+
+  <section id="account" class="band">
+    <div class="wrap">
+      <h2>Demo account</h2>
+      <p class="notice">This account exists only for this website. <strong>Invent a new password.</strong> Never reuse your email, Google or social media password.</p>
+      <div class="two">
+        <form id="signupForm" class="panel">
+          <h3>Create account</h3>
+          <label>Email<input name="email" type="email" required maxlength="100" autocomplete="off" placeholder="student@example.com"></label>
+          <label>New demo password (10+ characters)<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+          <label>Confirm password<input name="confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+          <button class="btn">Create account</button>
+          <p class="msg" role="status"></p>
+        </form>
+        <form id="loginForm" class="panel">
+          <h3>Sign in</h3>
+          <label>Email<input name="email" type="email" required autocomplete="off"></label>
+          <label>Demo password<input name="password" type="password" required autocomplete="off"></label>
+          <button class="btn">Sign in</button>
+          <p class="msg" role="status"></p>
+          <hr>
+          <p><b>Optional: Google Sign-In</b></p>
+          <div id="googleBtn"></div>
+          <p id="googleMsg" class="muted">Not configured. See README.txt to enable it.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Contact information</h2>
+    <p><b>NPRC 2027 Demo Secretariat</b><br>Demo Society for Rehabilitation Sciences (fictional)<br>Email: info@nprc2027.example<br>Phone: not available (demonstration only)</p>
+  </section>
+</main>
+
+<main id="confirmView" class="wrap" hidden>
+  <div class="panel confirm">
+    <div class="tick">&#10003;</div>
+    <h1 tabindex="-1" id="confirmTitle">Registration confirmed (demo)</h1>
+    <p>Reference: <b id="refNo"></b></p>
+    <dl id="summary"></dl>
+    <div class="awareness">
+      <h2>Cyber awareness: pause and check</h2>
+      <p>This page looked convincing and asked for your name, phone number and college. A professional design does not prove a site is genuine. Before registering anywhere:</p>
+      <ul>
+        <li>Confirm the event through your college or the organiser's known official website.</li>
+        <li>Check the full web address, not just the logo. A padlock alone does not mean a site is trustworthy.</li>
+        <li>Never type your Google or social media password into a form on another site.</li>
+        <li>Never share an OTP, and verify payment requests independently.</li>
+        <li>If you entered a real password on a suspicious site, change it at once and turn on two-step verification.</li>
+      </ul>
+    </div>
+    <p class="actions"><button class="btn" id="print">Print</button><button class="btn outline" id="back">Back to home</button><button class="btn outline" id="erase">Erase my demo data</button></p>
+  </div>
+</main>
+
+<footer>Fictional event for cybersecurity awareness. Not affiliated with any real organisation, university or professional body.</footer>
+<script src="app.js"></script>
+</body>
+</html>

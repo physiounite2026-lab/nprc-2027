@@ -6,8 +6,7 @@ const GOOGLE_CLIENT_ID = "";
 const $ = (id) => document.getElementById(id);
 const regForm = $("regForm"), signupForm = $("signupForm"), loginForm = $("loginForm");
 
-/* Only "who's signed in" lives in this browser tab. Registrations and account
-   passwords are sent to /api/* and stored server-side (see README.txt). */
+/* sessionStorage is cleared when the tab is closed. Nothing is sent to a server. */
 const load = (key, fallback) => {
   try { return JSON.parse(sessionStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
@@ -30,6 +29,15 @@ $("nav").addEventListener("click", (e) => {
   $("menuBtn").setAttribute("aria-expanded", "false");
 });
 
+/* Password hashing: PBKDF2-SHA-256 with a random salt. The password itself is never stored. */
+const toHex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+const fromHex = (hex) => new Uint8Array(hex.match(/../g).map((h) => parseInt(h, 16)));
+async function hashPassword(password, salt) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000 }, key, 256);
+  return toHex(new Uint8Array(bits));
+}
+
 function setUser(label) {
   save("user", label);
   $("userName").textContent = label ? "Signed in: " + label : "";
@@ -38,59 +46,32 @@ function setUser(label) {
 setUser(load("user", ""));
 $("signOut").addEventListener("click", () => setUser(""));
 
-/* Posts JSON to a same-origin API route and always returns a parsed body,
-   even on a network failure or a non-JSON error page, so callers never throw. */
-async function postJSON(url, payload) {
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json().catch(() => ({}));
-    return { ...data, ok: response.ok && data.ok !== false };
-  } catch {
-    return { ok: false, error: "Could not reach the server. Check your connection and try again." };
-  }
-}
-
-function setBusy(form, busy) {
-  form.querySelectorAll("button").forEach((b) => (b.disabled = busy));
-}
-
 signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = signupForm.querySelector(".msg");
   const { email, password, confirm } = Object.fromEntries(new FormData(signupForm));
   if (password !== confirm) { msg.textContent = "Passwords do not match."; return; }
-  setBusy(signupForm, true);
-  msg.textContent = "Creating account…";
-  const result = await postJSON("/api/signup", { email, password });
-  setBusy(signupForm, false);
-  if (result.ok) {
-    signupForm.reset();
-    setUser(result.email);
-    msg.textContent = "Account created.";
-  } else {
-    msg.textContent = result.error || "Could not create the account.";
-  }
+  const id = email.trim().toLowerCase();
+  const accounts = load("accounts", {});
+  if (Object.hasOwn(accounts, id)) { msg.textContent = "A demo account with this email already exists."; return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  accounts[id] = { salt: toHex(salt), hash: await hashPassword(password, salt) };
+  save("accounts", accounts);
+  signupForm.reset();
+  setUser(id);
+  msg.textContent = "Demo account created.";
 });
 
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = loginForm.querySelector(".msg");
   const { email, password } = Object.fromEntries(new FormData(loginForm));
-  setBusy(loginForm, true);
-  msg.textContent = "Signing in…";
-  const result = await postJSON("/api/login", { email, password });
-  setBusy(loginForm, false);
+  const id = email.trim().toLowerCase();
+  const account = load("accounts", {})[id];
+  const ok = account && (await hashPassword(password, fromHex(account.salt))) === account.hash;
   loginForm.reset();
-  if (result.ok) {
-    setUser(result.email);
-    msg.textContent = "Signed in.";
-  } else {
-    msg.textContent = result.error || "Incorrect email or password.";
-  }
+  if (ok) setUser(id);
+  msg.textContent = ok ? "Signed in." : "Incorrect email or password.";
 });
 
 /* Registration */
@@ -101,20 +82,12 @@ $("sample").addEventListener("click", () => {
 
 const LABELS = { fullName: "Name", email: "Email", mobile: "Mobile", college: "College", city: "City", state: "State", category: "Category", participation: "Participation", mode: "Mode", certificate: "Certificate" };
 
-regForm.addEventListener("submit", async (e) => {
+regForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const msg = regForm.querySelector(".msg");
   const data = Object.fromEntries(new FormData(regForm));
-  setBusy(regForm, true);
-  msg.textContent = "Submitting…";
-  const result = await postJSON("/api/register", data);
-  setBusy(regForm, false);
-  if (!result.ok) {
-    msg.textContent = result.error || "Could not submit the registration. Please try again.";
-    return;
-  }
-  msg.textContent = "";
-  $("refNo").textContent = result.ref;
+  const ref = "DEMO-NPRC27-" + toHex(crypto.getRandomValues(new Uint8Array(3))).toUpperCase();
+  save("registration", { ref, ...data });
+  $("refNo").textContent = ref;
   $("summary").replaceChildren();
   for (const [key, label] of Object.entries(LABELS)) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -136,9 +109,6 @@ function showMain() {
 $("back").addEventListener("click", () => { showMain(); window.scrollTo({ top: 0, behavior: "instant" }); });
 $("print").addEventListener("click", () => window.print());
 $("erase").addEventListener("click", () => {
-  /* Clears only what this browser tab shows (who's signed in, the form).
-     The registration and account rows already saved to the sheet are not
-     deleted from here — that's managed wherever the organiser's sheet lives. */
   try { sessionStorage.clear(); } catch { /* storage blocked */ }
   $("summary").replaceChildren();
   setUser("");
@@ -146,7 +116,7 @@ $("erase").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "instant" });
 });
 
-/* Google Sign-In using Google's official Identity Services library. Needs http(s), not file:// */
+/* Google Sign-In using Google's official Identity Services library. Needs http://localhost, not file:// */
 function startGoogle() {
   if (!GOOGLE_CLIENT_ID) return;
   if (location.protocol === "file:") {
